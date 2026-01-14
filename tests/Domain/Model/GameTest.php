@@ -17,7 +17,7 @@ final class GameTest extends TestCase
     $this->assertSame('Mexico', $game->homeTeam());
     $this->assertSame('Canada', $game->awayTeam());
     $this->assertSame(0, $game->score()->total());
-    $this->assertIsInt($game->createdAt());
+    $this->assertIsFloat($game->createdAt());
   }
 
   public function testUpdateScore(): void

@@ -12,7 +12,7 @@ final class Game
   private string $homeTeam;
   private string $awayTeam;
   private Score $score;
-  private int $createdAt;
+  private float $createdAt;
 
   public function __construct(string $homeTeam, string $awayTeam)
   {
@@ -23,7 +23,7 @@ final class Game
     $this->homeTeam = $homeTeam;
     $this->awayTeam = $awayTeam;
     $this->score = new Score(0, 0);
-    $this->createdAt = time();
+    $this->createdAt = microtime(true);
   }
 
   public function homeTeam(): string
@@ -41,7 +41,7 @@ final class Game
     return $this->score;
   }
 
-  public function createdAt(): int
+  public function createdAt(): float
   {
     return $this->createdAt;
   }

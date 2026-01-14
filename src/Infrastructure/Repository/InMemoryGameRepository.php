@@ -37,6 +37,6 @@ final class InMemoryGameRepository implements GameRepositoryInterface
 
   private function getKey(string $homeTeam, string $awayTeam): string
   {
-    return strtolower($homeTeam) . '_' . strtolower($awayTeam);
+    return strtolower(trim($homeTeam)) . '_' . strtolower(trim($awayTeam));
   }
 }

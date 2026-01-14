@@ -19,6 +19,13 @@ final class ScoreBoard
 
   public function startGame(string $homeTeam, string $awayTeam): void
   {
+    $homeTeam = trim($homeTeam);
+    $awayTeam = trim($awayTeam);
+
+    if ($homeTeam === '' || $awayTeam === '') {
+      throw new InvalidArgumentException('Team names must be non-empty.');
+    }
+
     if ($this->repository->findByTeams($homeTeam, $awayTeam)) {
       throw new InvalidArgumentException('Game already exists.');
     }
@@ -29,6 +36,9 @@ final class ScoreBoard
 
   public function finishGame(string $homeTeam, string $awayTeam): void
   {
+    $homeTeam = trim($homeTeam);
+    $awayTeam = trim($awayTeam);
+
     $game = $this->repository->findByTeams($homeTeam, $awayTeam);
     if (!$game) {
       throw new InvalidArgumentException('Game not found.');
@@ -39,6 +49,9 @@ final class ScoreBoard
 
   public function updateScore(string $homeTeam, string $awayTeam, int $homeScore, int $awayScore): void
   {
+    $homeTeam = trim($homeTeam);
+    $awayTeam = trim($awayTeam);
+
     $game = $this->repository->findByTeams($homeTeam, $awayTeam);
     if (!$game) {
       throw new InvalidArgumentException('Game not found.');

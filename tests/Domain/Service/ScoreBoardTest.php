@@ -59,4 +59,42 @@ final class ScoreBoardTest extends TestCase
     $this->expectException(InvalidArgumentException::class);
     $this->scoreBoard->startGame('Germany', 'France');
   }
+
+  public function testSummaryOrderTieBreakByMostRecent(): void
+  {
+    $this->scoreBoard->startGame('Uruguay', 'Italy');
+    $this->scoreBoard->startGame('Argentina', 'Australia');
+
+    $this->scoreBoard->updateScore('Uruguay', 'Italy', 3, 3);
+    $this->scoreBoard->updateScore('Argentina', 'Australia', 2, 4);
+
+    $summary = $this->scoreBoard->getSummary();
+
+    $this->assertSame('Argentina', $summary[0]->homeTeam());
+    $this->assertSame('Uruguay', $summary[1]->homeTeam());
+  }
+
+  public function testFinishNonExistingGameThrows(): void
+  {
+    $this->expectException(InvalidArgumentException::class);
+    $this->scoreBoard->finishGame('Non', 'Existing');
+  }
+
+  public function testEmptyTeamNamesAreRejected(): void
+  {
+    $this->expectException(InvalidArgumentException::class);
+    $this->scoreBoard->startGame('  ', 'Team');
+  }
+
+  public function testTrimmingMakesLookupsRobust(): void
+  {
+    $this->scoreBoard->startGame('  Mexico  ', '  Canada  ');
+
+    $this->scoreBoard->updateScore('Mexico', 'Canada', 1, 1);
+
+    $summary = $this->scoreBoard->getSummary();
+    $this->assertSame('Mexico', $summary[0]->homeTeam());
+    $this->assertSame('Canada', $summary[0]->awayTeam());
+    $this->assertSame(2, $summary[0]->totalScore());
+  }
 }
